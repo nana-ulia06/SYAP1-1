@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <style>
+        .menu-item {
+            display: inline-block;
+            position: relative;
+            visibility: visible;
+            cursor: pointer;
+        }
+        .menu-item .submenu {
+            height: 40px;
+            width: 65px;
+            background-color: green;
+            position: absolute;
+            visibility: hidden;
+            cursor: pointer;
+        }
+        .menu-item:hover {
+            .submenu {
+                visibility: visible;
+                display: block;
+            }
+        }
+     </style>
+    </head>
+    <body>
+        <div id="nav">
+            <div class="menu-item">Меню 1<div class="submenu">Подменю</div></div>
+            
+            <div class="menu-item">Меню 2<div class="submenu">Подменю</div></div>
+            
+            <div class="menu-item">Меню 3<div class="submenu">Подменю</div></div>
+            
+        </div>
+        <script type="text/javascript">
+            document.getElementById('menu-item').onmouseover = function(event) {
+                var target = event.target;
+                if (target.className === 'menu-item') {
+                    var s = target.getElementByClassName('submenu');
+                    closeMenu();
+                    s[0].style.display = 'block';
+                }
+            }
+            document.onmouseover = function(event) {
+                var target = event.target;
+                document.write(event.target);
+                if (target.className!='menu-item' &&  target.className!='submenu') {
+                    closeMenu();
+                }
+            }
+            function closeMenu() {
+                    var menu = document.getElementById('menu-item');
+                    var subm = document.getElementByClassName('submenu');
+                    for (var i=0; i<subm.length; i++) {
+                        subm[i].style.display = "block";
+                    }
+            }
+        </script>
+    </body>
+</html>

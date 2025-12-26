@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <p id="text">
+            Лето – самая замечательная пора и лучшее время для отдыха. Оно дарит нам много новых впечатлений и эмоций. Я всегда с нетерпением жду летних каникул, ведь есть возможность отдохнуть от учебы в школе. Я люблю лето за теплую погоду, летние виды отдыха и развлечений, летний спорт. В августе я на две недели уехал в деревню к бабушке и дедушке. Там я познакомился с новыми друзьями, побывал на рыбалке и лесу. В свободное время читал книгу, смотрел фильмы и сериалы. Лето было замечательным, но промчалось очень быстро! Летние каникулы оставили после себя множество приятных воспоминаний. Этим летом было здоворо и весело !!!!!!!!!!
+        </p>
+        <script type="text/javascript">
+            var text = document.getElementById('text');
+            text.onmousedown = function(e) {
+                text.style.position = 'absolute';
+                moveAt(e);
+                document.body.appendChild(text);
+                text.style.zIndex = 1000;
+                function moveAt(e) {
+                    text.style.left = e.pageX - text.offsetWidth/2 + 'px';
+                    text.style.top = e.pageY - text.offsetHeight/2 + 'px';
+                }
+                document.onmousemove = function(e) {
+                moveAt(e);
+                }
+                text.onmouseup = function() {
+                    document.onmousemove = null;
+                    text.onmouseup = null;
+                }
+            }
+        </script>
+    </body>
+</html>

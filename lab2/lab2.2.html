@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <script type="text/javascript">
+        var a, b;
+        document.write("<table>");
+     a=Number(prompt ("Введите первое число"));
+     b=Number(prompt ("Введите второе число"));
+     for (var i=1;i<=a;i++) {
+        document.write("<tr>");
+            document.write("<td>"+i+"</td>");
+     for (var j=2;j<=b;j++) {
+        document.write("<td>"+i*j+"</td>");}
+            document.write("</tr>");   
+} 
+document.write("</table>");
+     </script>
+    </head>
+</html>    

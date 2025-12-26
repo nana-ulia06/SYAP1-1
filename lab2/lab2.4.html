@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <script type="text/javascript">
+     </script>
+     <style>
+        table, td {border: 3px solid #009dff;}
+     </style>
+    </head>
+    <body>
+        <script type="text/javascript"> 
+        let table=document.createElement("table");
+        a=Number("6");
+        b=Number(Math.PI);
+         let tr=table.appendChild(document.createElement('tr'));
+         tr.appendChild(document.createElement('td')).innerHTML="Число";
+         tr.appendChild(document.createElement('td')).innerHTML="Метод";
+         tr.appendChild(document.createElement('td')).innerHTML="Результат";
+         tr.appendChild(document.createElement('td')).innerHTML="Описание метода";
+
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=a;
+           tr.appendChild(document.createElement('td')).innerHTML="toExponential(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=a.toExponential(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в экспоненциальной форме";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=a;
+           tr.appendChild(document.createElement('td')).innerHTML="toFixed(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=a.toFixed(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в форме с фиксированным кол-ом цифр после точки";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=a;
+           tr.appendChild(document.createElement('td')).innerHTML="toPrecision(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=a.toPrecision(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа с заданным общим кол-вом значащих цифр";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=a;
+           tr.appendChild(document.createElement('td')).innerHTML="toString(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=a.toString(16);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в 16-ричной системе счисления";
+           
+           tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=b;
+           tr.appendChild(document.createElement('td')).innerHTML="toExponential(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=b.toExponential(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в экспоненциальной форме";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=b;
+           tr.appendChild(document.createElement('td')).innerHTML="toFixed(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=b.toFixed(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в форме с фиксированным кол-ом цифр после точки";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=b;
+           tr.appendChild(document.createElement('td')).innerHTML="toPrecision(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=b.toPrecision(10);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа с заданным общим кол-вом значащих цифр";
+        
+            tr = table.appendChild(document.createElement('tr'));
+           tr.appendChild(document.createElement('td')).innerText=b;
+           tr.appendChild(document.createElement('td')).innerHTML="toString(10)";
+           tr.appendChild(document.createElement('td')).innerHTML=b.toString(16);
+           tr.appendChild(document.createElement('td')).innerHTML="Строковое представление числа в 16-ричной системе счисления";
+           document.body.append(table); 
+        </script>
+    </body>
+</html>    

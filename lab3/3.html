@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <script type="text/javascript">
+        arr = ['pow', 'pop', 'push', 'shift', 'round', 'floor', 'sline', 'sort'];
+        let arrOfMathMethods = ['pow', 'round', 'floor', 'sline'];
+        let arrOfArrayMethods = ['pop', 'push', 'shift', 'sort'];
+        for (let i=0; i<arr.lenght; i++) {
+            if (Math.hasOwnProperty(arr[i])) 
+                arrOfMathMethods.push(arr[i]);
+            else (Array.prototype.hasOwnProperty(arr[i]))
+                arrOfArrayMethods.push(arr);
+            }
+        arrOfArrayMethods.push('reverse');
+        arrOfMathMethods.push('PI');
+        document.write("Исходный массив: " + arr + "<br>");
+        document.write("Полученный массив объекта Array: " + arrOfArrayMethods + "<br>");
+        document.write("Его длина: " + arrOfArrayMethods.length + "<br>");
+        document.write("Полученный массив объекта Math: " + arrOfMathMethods + "<br>");
+        document.write("Его длина: " + arrOfMathMethods.length + "<br>");
+     </script>
+    </head>
+</html>

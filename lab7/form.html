@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <style>
+        form {
+            width: 400px;
+            height: 340px;
+            margin: auto;
+            border: solid;
+            border-color: black;
+        }
+        p {
+            margin-left: 5px;
+            margin-bottom: 0px;
+        }
+        input[type="text"] {
+            margin-left: 5px;
+        }
+        textarea {
+            margin-left: 5px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+        input[type="submit"] {
+            margin-left: 5px;
+            margin-top: 10px;
+        }
+        input[type="reset"] {
+            margin-left: 5px;
+            margin-top: 10px;
+        }
+        input[type="button"] {
+            margin-left: 5px;
+            margin-top: 10px;
+        }
+        select {
+            margin-left: 120px;
+        }
+     </style>
+    </head>
+    <body>
+            <form name="fit">
+                <textarea style="height:47px;">Факультет информационных технологий</textarea>
+                </br><input type="text" name="fam" value="Фамилия"/>
+                </br><input type="text" value="Имя"/>
+                <p>Специальность</p> 
+                <select name="spec">
+                    <option>ИСиТ</option>
+                    <option>ЦД</option>
+                    <option>ПИ</option>
+                </select>
+                <p>Курс</p>
+                <input type="radio" name="kurs" value="1"/>1
+                <input type="radio" name="kurs" value="2"/>2
+                <input type="radio" name="kurs" value="3"/>3
+                <input type="radio" name="kurs" value="4"/>4
+                <p>Предметы</p>
+                <input type="checkbox" name="subjects" value="ОИТ"/>ОИТ
+                <input type="checkbox" name="subjects" value="ОАП"/>ОАП
+                <input type="checkbox" name="subjects" value="История"/>История
+                <input type="checkbox" name="subjects" value="Физика"/>Физика
+                <input type="checkbox" name="subjects" value="Математика"/>Математика </br>
+                <input type="submit"/>
+                <input type="reset"/></br>
+                <input type="button" value="Напечатать" onclick="openForm()"/>
+            </form>
+
+            <script type="text/javascript">
+                function openForm() {
+                    let form = document.forms["fit"];
+                    let studElem = form.elements[1].value;
+                    let specElem = form.spec.value;
+                    let kursElem = form.kurs[0].value;
+                    let subjects = {};
+                    let count = 0;
+                    for (let i=0; i<form.subjects.length; i++) {
+                        if(form.subjects[i].checked){
+                            subjects[count] = form.subjects[i].value;
+                            count++;
+                        }
+                    }
+                    
+                    document.write(form.elements[0].value);
+                    document.write('</br>' + 'Студент ' + studElem + ' специальность ' + specElem + ' курс ' + kursElem + ' должен сдавать следующие предметы: </br>');
+                    let ul = document.createElement("ul");
+                    for (var i=0;i<count;i++) {
+                        ul.appendChild(document.createElement("li")).innerHTML = subjects[i];
+                        document.body.appendChild(ul);
+                    }
+
+                
+                    let secForm = document.createElement("form");
+                    let select = secForm.appendChild(document.createElement("select"));
+                        for (let i=0; i<count; i++) {
+                            select.appendChild(document.createElement("option")).innerHTML = subjects[i];
+                            }
+                        document.body.appendChild(secForm);
+                }
+            </script>
+    </body>
+</html>

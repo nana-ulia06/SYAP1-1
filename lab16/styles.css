@@ -1,0 +1,88 @@
+.logo {
+    width: 260px;
+    height: 90px;
+    margin-left: 50px;
+    margin-right: 50px;
+  }
+  
+  .header {
+    border: solid 2px black;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    background-color: lightpink;
+  }
+  
+  .main img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .images {
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+  }
+
+  .text p {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    vertical-align: center;
+    padding: 2px;
+    flex-basis: 30%;
+    justify-content: center;
+    border: solid 2px black;
+    padding: 3px;
+    background-color: lightpink;
+  }
+  
+  .text {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  
+  .main {
+    display: flex;
+    flex-flow: column wrap;
+    margin: 17px;
+  }
+
+  .footer {
+    border: solid 2px black;
+    display: flex;
+    padding: 3px;
+    background-color: lightpink;
+  }
+
+  .h2 {
+    border: solid 2px black;
+    background-color: lightpink;
+    text-align: center;
+  }
+
+  .menu-item {
+    display: inline-block;
+    position: relative;
+    visibility: visible;
+    cursor: pointer;
+    font-size: 20px;
+    text-align: left;
+}
+.menu-item .submenu {
+    height: 40px;
+    width: 100px;
+    font-size: 20px;
+    text-align: center;
+    background-color:cornflowerblue;
+    position: absolute;
+    visibility: hidden;
+    cursor: pointer;
+}
+.menu-item:hover {
+    .submenu {
+        visibility: visible;
+        display: block;
+    }
+}

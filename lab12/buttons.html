@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <button id="but1">Кнопка 1</button>
+        <button id="but2">Кнопка 2</button>
+
+        <script type="text/javascript">
+            function button1() {
+                let button1 = document.getElementById("but1");
+                let count = 0;
+                
+                function click() {
+                    count++;
+                    button1.textContent = count;
+                }
+                button1.addEventListener("click", click);
+            }
+            button1("but1");
+
+            function button2() {
+                let button2 = document.getElementById("but2");
+                let count = 0;
+                
+                function click() {
+                    count++;
+                    button2.textContent = count;
+                }
+                button2.addEventListener("click", click);
+            }
+            button2("but2");
+
+        </script>
+    </body>
+</html>

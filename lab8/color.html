@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>Я люблю маму и папу.<span id="color"> Сегодня </span> хороший день.<span id="font"> Жизнь</span> прекрасна! Люблю смотреть на <span id="moon">луну!</span></div>
+        <img onclick="image(this.id)" id="img" height="100" width="180" src="https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais"/>
+        <img id="max" onmousemove="max(this.style);" onmouseout="min(this.style);" height="200" width="200" src="https://i.pinimg.com/736x/eb/c2/45/ebc245ac2da8b3ca82b11219e153e6ea.jpg">
+        <p id="text">
+            Самые радостные и тёплые дни - это дни проведённые летом. В летние дни всё пригревает и радует изобилием ягод, растений. День длиннее ночи, можно долго быть на свежем воздухе. Мои родители любят брать отпуск в этот период.
+        </p>
+            <script type="text/javascript">
+                document.getElementById("color").onmouseover = function() {mouseOver()};
+                document.getElementById("color").onmouseout = function() {mouseOut()};
+                function mouseOver() {
+                    document.getElementById("color").style.color = "blue";
+                }
+                function mouseOut() {
+                    document.getElementById("color").style.color = "black";
+                }
+
+                document.getElementById("font").onclick = function() {click()};
+                function click() {
+                    document.getElementById("font").style.fontSize = "50px";
+                }
+
+                document.getElementById("img").onclick = function() {image()};
+                function image() {
+                    if (document.getElementById("img").src="https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais"){
+                        document.getElementById("img").src="https://t3.ftcdn.net/jpg/02/03/35/32/360_F_203353225_bjowqpd5D5tw4GBXRx1pSK10eSeu4iOW.jpg"
+                        }
+                        else{
+                        document.getElementById("img").src="https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais"
+                     }
+                }
+
+                document.getElementById("moon").onclick = function() {openImg()};
+                function openImg() {
+                    if (document.getElementById("moon").onclick) {
+                        document.getElementById("moon").innerHTML = '<img height="100" width="100" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/1200px-FullMoon2010.jpg">'
+                    }
+                }
+
+                document.getElementById("max").onmouseover = function() {maxImg()};
+                function maxImg() {
+                    let origWidth=max.width;
+                    max.onmouseover=function(){
+                        max.width=origWidth*1.2;
+                    }
+                    max.onmouseout=function(){
+                        max.width=origWidth;
+                    }
+                }
+
+                document.getElementById("text").addEventListener("dblclick", function(event) {
+                    document.getElementById("text").style.border = "solid red 5px";
+                });
+                
+            </script>
+    </body>
+</html>

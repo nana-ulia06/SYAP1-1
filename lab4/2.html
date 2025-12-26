@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <script type="text/javascript">
+            function Student (surname, name, physics, math, inform, rus) {
+            this.surname=surname;
+            this.name=name;
+            this.physics=physics;
+            this.math=math;
+            this.inform=inform;
+            this.rus=rus;
+            }
+    let std = new Student ('Дужик ', 'Ульяна ', 10, 10, 9, 9);
+    let srb = (std.physics + std.math + std.inform + std.rus)/4;
+    document.write(std.surname + std.name + srb + '<br>');
+
+    let std1 = new Student ('Авчинник ', 'Елизавета ', 7, 10, 10, 9);
+    let srb1 = (std1.physics + std1.math + std1.inform + std1.rus)/4;
+    document.write(std1.surname + std1.name + srb1 + '<br>');
+
+    let std2 = new Student ('Старовойтова ', 'Ева ', 5, 8, 9, 7);
+    let srb2 = (std2.physics + std2.math + std2.inform + std2.rus)/4;
+    document.write(std2.surname + std2.name + srb2 + '<br>');
+
+    let std3 = new Student ('Казакова ', 'Варвара ', 10, 2, 10, 6);
+    let srb3 = (std3.physics + std3.math + std3.inform + std3.rus)/4;
+    document.write(std3.surname + std3.name + srb3 + '<br>');
+
+    document.write('add_stud' in std1);
+    document.write('<br>');
+    document.write('sub_stud' in std3);
+    document.write('<br>');
+
+    document.write(typeof Student);
+    document.write('<br>');
+    document.write(typeof std);
+    document.write('<br>');
+    document.write(typeof std1);
+    document.write('<br>');
+    document.write(typeof std2);
+    document.write('<br>');
+    document.write(typeof std3);
+    document.write('<br>');
+         </script>
+    </body>
+</html>

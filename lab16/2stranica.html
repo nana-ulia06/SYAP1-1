@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <link href="styles2.css" rel="stylesheet" media="all">
+    </head>
+    <body>
+        <div class="header">
+            <header>
+                <img class="logo" src="D:\Университет\1 курс\КЯР\lab11\images\лого.png" alt="">
+            </header>
+            <div class="menu-item">Меню<div class="submenu"><a href="D:\Университет\1 курс\СЯП\lab16\site.html">Страница 1</a></div></div>
+            <script type="text/javascript">
+                document.getElementById('menu-item').onmouseover = function(event) {
+                    var target = event.target;
+                    if (target.className === 'menu-item') {
+                        var s = target.getElementByClassName('submenu');
+                        closeMenu();
+                        s[0].style.display = 'block';
+                    }
+                }
+                document.onmouseover = function(event) {
+                    var target = event.target;
+                    document.write(event.target);
+                    if (target.className!='menu-item' &&  target.className!='submenu') {
+                        closeMenu();
+                    }
+                }
+                function closeMenu() {
+                        var menu = document.getElementById('menu-item');
+                        var subm = document.getElementByClassName('submenu');
+                        for (var i=0; i<subm.length; i++) {
+                            subm[i].style.display = "block";
+                        }
+                }
+            </script>
+        </div>
+        <div class="main">
+            <img class="image" id="img" src="D:\Университет\1 курс\СЯП\lab16\flower.jpg" alt="">
+            <script type="text/javascript">
+                var img = document.getElementById('img');
+                img.onmousedown = function(e) {
+                    img.style.position = 'absolute';
+                    moveAt(e);
+                    document.body.appendChild(img);
+                    img.style.zIndex = 1000;
+                    function moveAt(e) {
+                        img.style.left = e.pageX - img.offsetWidth/2 + 'px';
+                        img.style.top = e.pageY - img.offsetHeight/2 + 'px';
+                    }
+                    document.onmousemove = function(e) {
+                    moveAt(e);
+                    }
+                    img.onmouseup = function() {
+                        document.onmousemove = null;
+                        img.onmouseup = null;
+                    }
+                    img.ondragstart = function() {
+                        return false;
+                    }
+                }
+            </script>
+        </div>
+        <div class="footer">
+            <footer>
+                <p>
+                    Цветы – это глаза природы – фиолетовые бархатные фиалки, синие колокольчики, голубые незабудки и маленькие звездочки-ромашки с белыми ресничками поднимают свои головки к солнцу, радуясь теплу и свету. Каждый раз, когда видишь гордые лилии или царственные розы, не можешь не удивляться, насколько совершенными могут быть растения, какие они разные и по-своему прекрасны: яркостью цвета, элегантностью бутонов и чудом распускающихся лепестков.
+                </p>
+            </footer>
+        </div>
+    </body>
+</html>

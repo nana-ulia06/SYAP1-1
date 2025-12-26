@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <script type="text/javascript">
+            function zamena(text) {
+                text = text.replace(/\[u\]([\s\S]*)\[\/u\]/gim, '<u>$1</u>');
+
+                return text;
+            }
+
+            let line = "<u>i love my mom.\n i also love my dad.</u>";
+            document.write(line);
+         </script>   
+    </body>
+</html>

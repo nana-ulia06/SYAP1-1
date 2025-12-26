@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <style>
+        table {
+            border-collapse: collapse;
+            text-align: center;
+        }
+        td {
+            border-color: black;
+            border-style: solid;
+        }
+     </style>
+    </head>
+    <body>
+        <script  type="text/javascript">
+            let table = document.createElement('table');
+            let tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Свойство';
+            tr.appendChild(document.createElement('td')).innerHTML='Значение';
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Вся информация о браузере';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.userAgent;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Версия браузера';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.appVersion;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Название браузера';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.appName;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Кодовое название браузера';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.appCodeName;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='ОС, которую использует пользователь';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.platform;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Включена ли поддержка Java в браузере';
+            tr.appendChild(document.createElement('td')).innerHTML=navigator.javaEnabled();
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Ширина и высота экрана';
+            tr.appendChild(document.createElement('td')).innerHTML=screen.width + screen.height;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Глубина цвета';
+            tr.appendChild(document.createElement('td')).innerHTML=screen.colorDepth;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='URL, которые были посещены в данном окне браузера';
+            tr.appendChild(document.createElement('td')).innerHTML=history.length;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='URL текущего документа';
+            tr.appendChild(document.createElement('td')).innerHTML=location.href;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Путь к загруженному документу';
+            tr.appendChild(document.createElement('td')).innerHTML=location.pathname;
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML='Имя домена загруженного документа';
+            tr.appendChild(document.createElement('td')).innerHTML=location.hosts;
+            document.body.appendChild(table);
+        </script>
+    </body>
+</html>

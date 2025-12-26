@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <style>
+        #img {
+            width: 300px;
+            height: 200px;
+            position: absolute;
+        }
+        body {
+            overflow: hidden;
+        }
+     </style>
+    </head>
+    <body>
+        <img id="img" src="https://www.freepnglogos.com/uploads/cat-png/cat-boarding-24.png" style="position: absolute;"/>
+
+        <script type="text/javascript">
+            let img = document.querySelector("img");
+            radius = 200,
+            speed = 15;
+            angle = 0;
+            step = 2 * Math.PI / 180;
+
+            setInterval(circle, speed);
+
+            function circle() {
+                angle += step;
+                img.style.left = window.innerWidth / 2 + radius * Math.sin(angle) + 'px';//: Вычисляет новую горизонтальную координату изображения на орбите с использованием синуса угла.
+                img.style.top = window.innerHeight / 2 - img.height / 2 + radius * Math.cos(angle) + 'px';//Вычисляет новую вертикальную координату изображения на орбите с использованием косинуса угла. Здесь также учитывается высота изображения, чтобы оно оставалось центрированным по вертикали.
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <script type="text/javascript" src="D:\Университет\1 курс\СЯП\lab11\jquery-3.7.1.min.js"></script>
+    </head>
+    <body>
+        <div>Я люблю маму и папу.<span id="color"> Сегодня </span> хороший день.<span id="font"> Жизнь</span> прекрасна! Люблю смотреть на <span id="moon">луну!</span></div>
+        <img onclick="image(this.id)" id="img" height="100" width="180" src="https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais"/>
+        <img id="max" onmousemove="max(this.style);" onmouseout="min(this.style);" height="200" width="200" src="https://i.pinimg.com/736x/eb/c2/45/ebc245ac2da8b3ca82b11219e153e6ea.jpg">
+        <p id="text">
+            Самые радостные и тёплые дни - это дни проведённые летом. В летние дни всё пригревает и радует изобилием ягод, растений. День длиннее ночи, можно долго быть на свежем воздухе. Мои родители любят брать отпуск в этот период.
+        </p>
+            <script>
+                $(document).ready(function() {
+
+                $('#color').mouseover(function() {
+                    $(this).css('color', 'blue' );
+                });
+                $('#color').mouseout(function() {
+                    $(this).css('color', 'black' );
+                });
+
+                $('#font').click(function() {
+                    $(this).css('font-size', '50px');
+                });
+
+                $('#img').click(function() {
+                    if ($(this).attr('src') === 'https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais') {
+                        $(this).attr('src', 'https://t3.ftcdn.net/jpg/02/03/35/32/360_F_203353225_bjowqpd5D5tw4GBXRx1pSK10eSeu4iOW.jpg');
+                    }
+                    else {
+                        $(this).attr('src', 'https://img.freepik.com/free-vector/simple-cheese-isolated-cartoon_1308-124064.jpg?size=626&ext=jpg&ga=GA1.1.1880011253.1699660800&semt=ais');
+                    }
+                });
+
+                $('#moon').dblclick(function() {
+                    $(this).html('<img height="100" width="100" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/1200px-FullMoon2010.jpg">');
+                });
+
+                $('#max').mouseover(function() {
+                    let origWidth = $(this).width();
+                    $(this).css('width', origWidth*1.2);
+                });
+                $('#max').mouseout( function() {
+                    let origWidth = $(this).width();
+                    $(this).css('width', origWidth/1.2);
+                });
+
+                $('#text').dblclick(function() {
+                    $(this).css('border', 'solid red 2px');
+                });
+                });
+
+            </script>
+    </body>
+</html>

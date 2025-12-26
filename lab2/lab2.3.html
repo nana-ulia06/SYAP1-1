@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <style> 
+     table,td { border: 2px solid #2c08e4;
+            padding: 10px 20px;
+            margin: 10px;
+            text-align: center; }
+          td { width: 30px; }
+        </style>
+    </head>
+    <body>
+        <script type="text/javascript"> 
+        let table=document.createElement("table");
+        a=Number(prompt ("Введите первое число"));
+        b=Number(prompt ("Введите второе число"));
+         let tr=table.appendChild(document.createElement('tr'));
+         tr.appendChild(document.createElement('td')).innerHTML="Радиус";
+         tr.appendChild(document.createElement('td')).innerHTML="Площадь круга";
+         tr.appendChild(document.createElement('td')).innerHTML="Длина окружности";
+           do {
+            tr = table.appendChild(document.createElement('tr'));
+            tr.appendChild(document.createElement('td')).innerHTML = a.toFixed(1);
+            tr.appendChild(document.createElement('td')).innerHTML = Math.round(Math.PI * Math.pow(a, 2));
+            tr.appendChild(document.createElement('td')).innerHTML = Math.round(2 * Math.PI * a)
+            a += 0.3;
+          }
+           while(a<=b)
+           document.body.append(table); 
+        </script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <input type="button" value="open" onclick="openButton()" /> 
+        <input type="button" value="close" onclick="closeButton()" />
+        <input type="button" value="open text" onclick="openButtonText()" />
+        <script type="text/javascript">
+// открывает окно
+            let openWin;
+            function openButton() {
+                window.open('Окно.html', width=300, height=300);
+                openWin=window.open('Окно.html', width=300, height=300);
+            }
+// закрывает окно
+            function closeButton() {
+                openWin.close();
+            }
+            
+// открывает окно с текстом
+            let openWin2;
+            function openButtonText() {
+                openWin2=window.open('текст2.html', width=300, height=300);
+                window.open('текст2.html', width=300, height=300);
+            }
+        </script>
+    </body>
+</html>         

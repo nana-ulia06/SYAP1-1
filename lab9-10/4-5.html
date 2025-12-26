@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <form action="" onsubmit="draw()">
+            <input type="radio" name="graphic" value="1">y=x^2
+            <input type="radio" name="graphic" value="2">y=x^3
+            <input type="radio" name="graphic" value="3">y=sin(x)
+            <input type="radio" name="graphic" value="4">y=cos(x)
+            <select id="select" name="">
+                <option value="black">Черный</option>
+                <option value="green">Зеленый</option>
+                <option value="purple">Фиолетовый</option>
+                <option value="red">Красный</option>
+            </select>
+            <button type="submit">Начертить</button>
+        </form>
+            <script type="text/javascript">
+                function draw() {
+                    event.preventDefault();
+                    if(document.getElementById("canvas"))//Удаление старого холста
+                    document.getElementById("canvas").remove();
+                    if(document.getElementById("divY"))
+                    document.getElementById("divY").remove();
+                    if(document.getElementById("divX"))
+                    document.getElementById("divX").remove();
+
+                    let canvas = document.createElement("canvas");
+                    let graphic = event.target.graphic.value;
+                    let color = document.getElementById("select").value;
+                    let y;
+                    let ctx = canvas.getContext('2d');
+                    let divX = document.body.appendChild(document.createElement("div"));
+                    let divY = document.body.appendChild(document.createElement("div"));
+
+                    canvas.width = 800;
+                    canvas.height = 800;
+                    canvas.style.position = "absolute";
+                    canvas.id = "canvas";
+                    canvas.style.top = "40px";
+
+                    divY.innerHTML = "Y";
+                    divY.id = "divY";
+                    divX.innerHTML = "X";
+                    divX.id = "divX";
+                    divX.style = "position: absolute; font-size: 15px;";
+                    divY.style = "position: absolute; font-size: 15px;";
+                    divY.style.left = canvas.width / 2 + 20 + "px";
+                    divX.style.top = canvas.height / 2 + 50 + "px";
+
+                    ctx.lineWidth=1;
+                    ctx.strokeStyle="black";
+                    ctx.moveTo(canvas.width / 2 - 0.5, 0);
+                    ctx.lineTo(canvas.width / 2 - 0.5, canvas.height);
+                    ctx.moveTo(0, canvas.height / 2 - 0.5);
+                    ctx.lineTo(canvas.width, canvas.height / 2 - 0.5);
+
+                    ctx.moveTo(canvas.width / 2 - 0.5, 0);
+                    ctx.lineTo(canvas.width / 2 - 5.5, 10.5);
+                    ctx.moveTo(canvas.width / 2 - 0.5, 0);
+                    ctx.lineTo(canvas.width / 2 + 5.5, 10.5);
+
+                    ctx.moveTo(canvas.width, canvas.height / 2 - 0.5);
+                    ctx.lineTo(canvas.width - 10.5, canvas.height / 2 - 5.5);
+                    ctx.moveTo(canvas.width, canvas.height / 2 - 0.5);
+                    ctx.lineTo(canvas.width - 10.5, canvas.height / 2 + 5.5);
+
+                    ctx.stroke();
+
+                    ctx.fillStyle = color;
+
+                    if (graphic == 1) {
+                        for(let x = -canvas.width / 2; x < canvas.width / 2; x += 0.01) {
+                            y = canvas.height / 2 - 40 * Math.pow(x / 40, 2);
+                            ctx.fillRect(x + canvas.width / 2 - 0.5, y - 0.5, 1, 1);
+                            }
+                    }
+
+                    if (graphic == 2) {
+                        for(let x = -canvas.width / 2; x < canvas.width / 2; x += 0.01) {
+                            y = canvas.height / 2 - 40 * Math.pow(x / 40, 3);
+                            ctx.fillRect(x + canvas.width / 2 - 0.5, y - 0.5, 1, 1);
+                            }
+                    }
+
+                    if (graphic == 3) {
+                        for(let x = -canvas.width / 2; x < canvas.width / 2; x += 0.01) {
+                            y = canvas.height / 2 - 40 * Math.sin(x / 40);
+                            ctx.fillRect(x + canvas.width / 2 - 0.5, y - 0.5, 1, 1);
+                            }
+                    }
+
+                    if (graphic == 4) {
+                        for(let x = -canvas.width / 2; x < canvas.width / 2; x += 0.01) {
+                            y = canvas.height / 2 - 40 * Math.cos(x / 40);
+                            ctx.fillRect(x + canvas.width / 2 - 0.5, y - 0.5, 1, 1);
+                            }
+                    }
+                    document.body.appendChild(canvas);
+                }
+            </script>
+    </body>
+</html>

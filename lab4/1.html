@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <script type="text/javascript">
+            function Gruppa(faculty, group, number) {
+            this.faculty = faculty;
+            this.group=group;
+            this.number=number;
+        
+        this.add_stud = function add_stud(k) {
+            this.amount += k;
+            document.write('В группу № ' + this.group + ' добавили ' + k + ' студентов.<br>');
+        }
+        this.sub_stud = function sub_stud(k){
+		this.amount -= k;
+		document.write('Из группы №' + this.group + ' отчислили ' + k + ' студентов.<br>');
+	}
+    }
+    let isit1 = new Gruppa('ИСиТ', 1, 28);
+    document.write(isit1.number + '<br>');
+    isit1.add_stud(2);
+    isit1.sub_stud(10);
+    let pi6 = new Gruppa('ПИ', 6, 31);
+    document.write(pi6.number + '<br>');
+    pi6.add_stud(5);
+    pi6.sub_stud(2);
+
+    document.write('add_stud' in pi6);
+    document.write('<br>');
+    document.write('sub_stud' in isit1);
+    document.write('<br>');
+
+    document.write(typeof Gruppa);
+    document.write('<br>');
+    document.write(typeof isit1);
+    document.write('<br>');
+    document.write(typeof pi6);
+    document.write('<br>');
+         </script>
+    </body>
+</html>

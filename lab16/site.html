@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+     <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+     <link href="styles.css" rel="stylesheet" media="all">
+    </head>
+    <body>
+        <div class="header">
+            <header>
+                <img class="logo" src="D:\Университет\1 курс\КЯР\lab11\images\лого.png" alt="">
+            </header>
+            <div class="menu-item">Меню<div class="submenu"><a href="D:\Университет\1 курс\СЯП\lab16\2stranica.html">Страница 2</a></div></div>
+            <script type="text/javascript">
+                document.getElementById('menu-item').onmouseover = function(event) {
+                    var target = event.target;
+                    if (target.className === 'menu-item') {
+                        var s = target.getElementByClassName('submenu');
+                        closeMenu();
+                        s[0].style.display = 'block';
+                    }
+                }
+                document.onmouseover = function(event) {
+                    var target = event.target;
+                    document.write(event.target);
+                    if (target.className!='menu-item' &&  target.className!='submenu') {
+                        closeMenu();
+                    }
+                }
+                function closeMenu() {
+                        var menu = document.getElementById('menu-item');
+                        var subm = document.getElementByClassName('submenu');
+                        for (var i=0; i<subm.length; i++) {
+                            subm[i].style.display = "block";
+                        }
+                }
+            </script>
+        </div>
+        <div class="main">
+            <div class="h2">
+                <h2>Цветы</h2>
+            </div>
+            <div class="text">
+                <p>Ромашка – это абсолютно неприхотливое растение, цветущее в первый год жизни. Имеет тонкий стебель и узкие зеленые листья. Цветки состоят из яркой желтой сердцевины и вытянутых белоснежных лепестков. Они собраны в корзиночки небольшими группами.</p>
+                <p>По красоте и величине цветков, их аромату и густой зелени пионы относятся к лучшим и самым любимым у садоводов многолетникам. У пиона пышные цветки с большим количеством лепестков. Цветовая гамма пиона очень разнообразна.</p>
+                <p>Тюльпаны - мои любимые цветы. Они бывают желтые, красные, белые, фиолетовые и разноцветные. У тюльпанов овальные лепесточки, которые создают бутон причудливой формы.</p>
+            </div>
+            <div class="images">
+                <img src="D:\Университет\1 курс\КЯР\lab11\images\ромашки.jpg" alt="">
+                <img src="D:\Университет\1 курс\КЯР\lab11\images\пионы.webp" alt="">
+                <img src="D:\Университет\1 курс\КЯР\lab11\images\тюльпаны.jpg" alt="">
+            </div>
+        </div>
+        <div class="footer">
+            <footer>
+                <p>
+                    Цветы – это глаза природы – фиолетовые бархатные фиалки, синие колокольчики, голубые незабудки и маленькие звездочки-ромашки с белыми ресничками поднимают свои головки к солнцу, радуясь теплу и свету. Каждый раз, когда видишь гордые лилии или царственные розы, не можешь не удивляться, насколько совершенными могут быть растения, какие они разные и по-своему прекрасны: яркостью цвета, элегантностью бутонов и чудом распускающихся лепестков.
+                </p>
+            </footer>
+        </div>
+    </body>
+</html>
